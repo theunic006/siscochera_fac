@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cochera_factura
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    networks:
+      - back_siscochera_cochera-network
+      - dejotasac-network
+      - mailserver-network
+    environment:
+      - VITE_API_URL=https://api.garage-peru.shop
+      - VITE_API_FACTURA=https://api.garage-peru.shop/apifactura
+
+networks:
+  back_siscochera_cochera-network:
+    external: true
+  dejotasac-network:
+    external: true
+  mailserver-network:
+    external: true
